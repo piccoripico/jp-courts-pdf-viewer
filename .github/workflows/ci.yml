@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt ruff
+
+      - name: Lint and format check (Biome)
+        run: npm run lint
+
+      - name: Lint and format check (Ruff)
+        run: |
+          ruff check scripts tests
+          ruff format --check scripts tests
+
+      - name: TypeScript build and unit tests
+        run: npm test
+
+      - name: Python unit and boundary tests
+        run: |
+          python -m unittest tests/unit/packaging/test_project_rdf.py tests/verify/verify_expanded_contract.py tests/verify/verify_index_format.py tests/verify/verify_law_build.py
+          python tests/verify/test_source_inventory.py

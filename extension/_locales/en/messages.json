@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Court PDF Viewer"
+  },
+  "extDescription": {
+    "message": "Viewer for judicial decision PDFs on the Courts in Japan website. Offers text conversion, display controls, and case information."
+  }
+}

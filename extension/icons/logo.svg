@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Prism</title>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#103554"/>
+  <path id="input" d="M27 36Q27 29 34 32L57 42 43 51Q40 53 40 57V71Q40 75 43 77L57 86 34 96Q27 99 27 92Z" fill="#f7fbfc"/>
+  <path id="ray-1" d="M46 54 99 24Q105 21 105 28V45Q105 50 100 51L46 60Z" fill="#26b9ba"/>
+  <path id="ray-2" d="M46 62 99 55Q105 54 105 60V69Q105 75 99 74L46 67Z" fill="#a8e3e1"/>
+  <path id="ray-3" d="M46 70 100 78Q105 79 105 84V100Q105 107 99 104L46 76Z" fill="#4c9eb9"/>
+</svg>

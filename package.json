@@ -1,0 +1,16 @@
+{
+  "name": "court-pdf-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc -p tsconfig.json && node scripts/assets/font_options.mjs && node --test \"tests/unit/**/*.test.mjs\"",
+    "lint": "biome check src scripts/assets/font_options.mjs",
+    "format": "biome check --write src scripts/assets/font_options.mjs",
+    "build": "python scripts/build.py",
+    "build:data": "python scripts/build_data.py"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "typescript": "5.8.3"
+  }
+}

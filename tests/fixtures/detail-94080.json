@@ -1,0 +1,22 @@
+{
+  "page": "https://www.courts.go.jp/hanrei/94080/detail2/index.html",
+  "heading": "全文",
+  "links": [
+    {
+      "label": "全文",
+      "href": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94080.pdf"
+    },
+    {
+      "label": "添付文書1",
+      "href": "https://www.courts.go.jp/osaka/vc-files/osaka/attachmentfile/attachmentfile-file-205662.pdf"
+    },
+    {
+      "label": "添付文書2",
+      "href": "https://www.courts.go.jp/osaka/vc-files/osaka/attachmentfile/attachmentfile-file-205663.pdf"
+    },
+    {
+      "label": "添付文書3",
+      "href": "https://www.courts.go.jp/osaka/vc-files/osaka/attachmentfile/attachmentfile-file-205664.pdf"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    {
+      "name": "hanrei_public.ttl.gz",
+      "bytes": 222874035,
+      "sha256": "b395a17f060183c0d9a902d1e382cded51ef5aca853c4ebe40789ef56ebb1ce3",
+      "url": "https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12"
+    },
+    {
+      "name": "ontology.ttl",
+      "bytes": 61771,
+      "sha256": "415bbb6ac7cf6400a9cd9edfb26e63e9db63b1923633f0c4f5b9f1b07e11922f",
+      "url": "https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12"
+    },
+    {
+      "name": "caseinfo.ttl.gz",
+      "bytes": 74816,
+      "sha256": "8ef9f2e31684f76d8170f3e975ef9fd408c31d7605c597cc42c061b1bc7b8fab",
+      "url": "https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12"
+    },
+    {
+      "name": "dbpedia.ttl.gz",
+      "bytes": 18091827,
+      "sha256": "78bf93aa94e8cedfb3d035c168d35b3cccdc0832fd764b0a25aa39c76435ccbc",
+      "url": "https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12"
+    },
+    {
+      "name": "hanrei-publications-toc-list.json.gz",
+      "bytes": 1043429,
+      "sha256": "8e85f14572c39c0bd3cdb2ebb831c3d56a38fce88c31af524931e3e71678c8d2",
+      "url": "https://github.com/piccoripico/hanrei-publications-toc-list/releases/tag/v3.0.0"
+    },
+    {
+      "name": "pdfjs-6.5.438-dist.zip",
+      "bytes": 6540268,
+      "sha256": "fcbe9ba21d9911843e3502adc178a7f549a524a4055f887bedc942e5490c6ba1",
+      "url": "https://github.com/mozilla/pdf.js/releases/tag/v6.5.438"
+    },
+    {
+      "name": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho.zip",
+      "bytes": 28703896,
+      "sha256": "f4f10c9cf01ea657811128db6eebc8c68ebef6f539802f9cc21c638158edefe1",
+      "url": "https://fonts.google.com/?query=BIZ+UD"
+    }
+  ]
+}

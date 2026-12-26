@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裁判所PDF Viewer</title>
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="viewer.css">
+<script type="module" src="js/viewer.js"></script>
+<script type="application/json" id="bundled-fonts">[]</script>
+</head>
+<body>
+<a class="skip-link" href="#document-pane">本文へ移動</a>
+<header class="toolbar">
+  <div class="brand"><img src="icons/logo.svg" alt="" width="28" height="28"><h1>裁判所PDF Viewer</h1></div>
+  <nav aria-label="表示形式"><button data-view="text" aria-pressed="true">テキスト</button><button data-view="pdf" aria-pressed="false">PDF</button></nav>
+  <div class="actions">
+    <div class="quick-mode"><select id="quick-reading-mode" aria-label="画面表示のプリセット" title="画面表示のプリセット"><option value="custom">カスタム表示</option><option value="normal">標準表示</option><option value="low-vision">拡大表示</option><option value="reading">ゆったり表示</option></select></div>
+    <details class="menu" id="save-menu"><summary>保存</summary><div class="dropdown export-menu" role="region" aria-label="コピー・保存形式"><div class="export-heading"><span>形式</span><span>コピー</span><span>保存</span></div>
+      <div class="export-row"><span>テキスト（書式付き）</span><button data-copy="rich" aria-label="テキスト（書式付き）をコピー" disabled>コピー</button><span class="export-unavailable">—</span></div>
+      <div class="export-row"><span>テキスト（書式・下線なし）</span><button data-copy="plain" aria-label="テキスト（書式・下線なし）をコピー" disabled>コピー</button><button data-save="plain" aria-label="テキスト（書式・下線なし）を保存" disabled>保存</button></div>
+      <div class="export-row"><span>Markdown</span><button data-copy="markdown" aria-label="Markdownをコピー" disabled>コピー</button><button data-save="markdown" aria-label="Markdownを保存" disabled>保存</button></div>
+      <div class="export-row"><span>HTML</span><button data-copy="html" aria-label="HTMLをコピー" disabled>コピー</button><button data-save="html" aria-label="HTMLを保存" disabled>保存</button></div>
+      <div class="export-row"><span>JSON</span><button data-copy="json" aria-label="JSONをコピー" disabled>コピー</button><button data-save="json" aria-label="JSONを保存" disabled>保存</button></div>
+      <div class="export-row"><span>元のPDF</span><span class="export-unavailable">—</span><button data-save="pdf" aria-label="元のPDFを保存" disabled>保存</button></div>
+    </div></details>
+    <a id="source" class="toolbar-link" target="_blank" rel="noopener noreferrer">裁判所Web <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<div class="workspace">
+<div class="panel-tabs" role="region" aria-label="サイドパネル切替"><div class="panel-tabs-list" role="toolbar" aria-label="パネル切替" aria-orientation="vertical"><button id="support" class="support-tab" type="button" aria-controls="support-panel" aria-expanded="false" aria-label="読解支援" tabindex="0">読解支援</button><button id="settings" class="support-tab" type="button" aria-controls="settings-panel" aria-expanded="false" aria-label="設定" tabindex="-1">設定</button><button id="notice" class="support-tab" type="button" aria-controls="notice-panel" aria-expanded="false" aria-label="通知" tabindex="-1" hidden>通知</button></div></div>
+<aside id="side-panel" class="side-panel" aria-label="サイドパネル" hidden>
+<section id="support-panel" aria-label="読解支援" hidden>
+  <div class="panel-content">
+    <h2 class="visually-hidden">読解支援</h2>
+    <p id="support-status" role="status">読込前</p><p id="nickname-status" class="muted" role="status" hidden></p><p id="commentary-status" class="muted" role="status" hidden></p><div id="support-content"></div>
+    <p class="support-disclaimer">（機械的な処理のため元のPDFの内容と異なる場合があります。）</p>
+  </div>
+</section>
+<section id="settings-panel" aria-label="設定" hidden>
+  <div class="panel-content settings-content">
+    <h2 class="visually-hidden">設定</h2>
+    <div class="settings-row"><label id="label-theme" for="theme" class="setting-name">テーマ</label><select id="theme"><option value="auto">システム設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></div>
+    <div class="settings-row"><div class="font-label"><label id="label-font-family" for="font-family" class="setting-name">フォント</label><span class="font-help"><button type="button" aria-describedby="font-fallback-help"><span aria-hidden="true">?</span><span class="visually-hidden">代替書体について</span></button><span id="font-fallback-help" role="tooltip">ブラウザ既定はブラウザのフォント設定に従います。個別指定のフォントが使えない場合は、ゴシック系は BIZ UDゴシック、明朝系は BIZ UD明朝を優先して表示します。</span></span></div><select id="font-family"><optgroup label="ブラウザ設定"><option value="sans">ブラウザ既定（ゴシック）</option><option value="serif">ブラウザ既定（明朝）</option></optgroup><optgroup label="UDフォント（同梱）"><option value="biz-ud">BIZ UDゴシック（既定）</option><option value="biz-udp">BIZ UDPゴシック</option><option value="biz-ud-mincho">BIZ UD明朝</option><option value="biz-mincho">BIZ UDP明朝</option></optgroup><optgroup label="一般"><option value="meiryo">メイリオ</option><option value="meiryo-ui">メイリオ UI</option><option value="gothic">游ゴシック</option><option value="yu-mincho">游明朝</option></optgroup></select></div>
+    <h3>画面表示</h3>
+    <div class="settings-row"><label id="label-reading-mode" for="reading-mode" class="setting-name">画面表示のプリセット</label><select id="reading-mode"><option value="custom">カスタム表示</option><option value="normal">標準表示</option><option value="low-vision">拡大表示</option><option value="reading">ゆったり表示</option></select></div>
+    <div class="settings-row"><label id="label-font-size" for="font-size" class="setting-name">文字サイズ</label><div class="range-control"><input id="font-size" type="range" min="6" max="64" step="1" value="18"><output id="font-label" for="font-size">18px</output></div></div>
+
+    <div class="settings-row"><label id="label-line-height" for="line-height" class="setting-name">行間</label><div class="range-control"><input id="line-height" type="range" min="1.4" max="2.8" step="0.1" value="1.9"><output id="line-height-label" for="line-height">1.9</output></div></div>
+    <div class="settings-row"><label id="label-letter-spacing" for="letter-spacing" class="setting-name">字間 (em)</label><div class="range-control"><input id="letter-spacing" type="range" min="0" max="0.15" step="0.01" value="0"><output id="letter-spacing-label" for="letter-spacing">0</output></div></div>
+    <div class="settings-row"><label id="label-paragraph-spacing" for="paragraph-spacing" class="setting-name">段落間隔 (em)</label><div class="range-control"><input id="paragraph-spacing" type="range" min="0.5" max="2" step="0.1" value="0.9"><output id="paragraph-spacing-label" for="paragraph-spacing">0.9</output></div></div>
+    <div class="settings-row"><label id="label-reading-width" for="reading-width" class="setting-name">本文幅</label><select id="reading-width"><option value="full">全幅</option><option value="standard">標準</option><option value="narrow">狭い</option></select></div>
+    <div class="settings-row"><label id="label-high-contrast" for="high-contrast" class="setting-name">高コントラスト</label><input id="high-contrast" type="checkbox" role="switch" class="switch"></div>
+    <h3>読解支援</h3>
+    <div class="settings-row"><label id="label-panel-side" for="panel-side" class="setting-name">サイドパネルの位置</label><select id="panel-side"><option value="right">右</option><option value="left">左</option></select></div>
+    <div class="settings-row"><span id="label-panel-width" class="setting-name">サイドパネルの幅</span><div class="panel-width-control" role="group" aria-labelledby="label-panel-width"><button id="panel-width-narrow" type="button" aria-label="サイドパネルを狭くする">狭く</button><output id="panel-width-label">440px</output><button id="panel-width-wide" type="button" aria-label="サイドパネルを広くする">広く</button></div></div>
+    <div class="settings-row"><label id="label-inline-support" for="inline-support" class="setting-name">本文にスタイル適用</label><input id="inline-support" type="checkbox" role="switch" class="switch" checked></div>
+    <div class="settings-row"><label id="label-style-preset" for="style-preset" class="setting-name">スタイルのプリセット</label><select id="style-preset"><option value="lines">下線</option><option value="color">文字色</option><option value="custom">カスタム</option></select></div>
+    <div class="style-grid" role="group" aria-label="強調スタイルと配色">
+      <div class="style-column-labels"><span>対象</span><div class="style-values"><span>スタイル</span><span>ライト</span><span>ダーク</span></div></div>
+      <div class="style-row"><label id="label-style-underline" for="style-underline" class="setting-name">線引き（下線）</label><div class="style-values"><select id="style-underline"><option value="color">下線＋文字色</option><option value="background">下線＋マーカー</option><option value="outline">下線＋枠線</option><option value="off">下線のみ</option></select><input id="color-underline-light" type="color" aria-label="線引き（下線）：ライトの色" title="ライトの色"><input id="color-underline-dark" type="color" aria-label="線引き（下線）：ダークの色" title="ダークの色"></div></div>
+      <div class="style-row"><label id="label-style-law" for="style-law" class="setting-name">法令参照</label><div class="style-values"><select id="style-law"><option value="color">文字色</option><option value="dotted">下点線</option><option value="background">マーカー</option><option value="outline">枠線</option><option value="off">無効</option></select><input id="color-law-light" type="color" aria-label="法令参照：ライトの色" title="ライトの色"><input id="color-law-dark" type="color" aria-label="法令参照：ダークの色" title="ダークの色"></div></div>
+      <div class="style-row"><label id="label-style-case" for="style-case" class="setting-name">判例参照</label><div class="style-values"><select id="style-case"><option value="color">文字色</option><option value="dotted">下点線</option><option value="background">マーカー</option><option value="outline">枠線</option><option value="off">無効</option></select><input id="color-case-light" type="color" aria-label="判例参照：ライトの色" title="ライトの色"><input id="color-case-dark" type="color" aria-label="判例参照：ダークの色" title="ダークの色"></div></div>
+      <div class="style-row"><label id="label-style-term" for="style-term" class="setting-name">法律用語</label><div class="style-values"><select id="style-term"><option value="color">文字色</option><option value="dotted">下点線</option><option value="background">マーカー</option><option value="outline">枠線</option><option value="off">無効</option></select><input id="color-term-light" type="color" aria-label="法律用語：ライトの色" title="ライトの色"><input id="color-term-dark" type="color" aria-label="法律用語：ダークの色" title="ダークの色"></div></div>
+    </div>
+    <h3>原文復元</h3>
+    <div class="settings-row"><label id="label-restore-leading" for="restore-leading" class="setting-name">行頭の空白を復元</label><input id="restore-leading" type="checkbox" role="switch" class="switch" checked></div>
+    <div class="settings-row"><label id="label-restore-internal" for="restore-internal" class="setting-name">行内の空白を復元</label><input id="restore-internal" type="checkbox" role="switch" class="switch" checked></div>
+    <div class="settings-row"><label id="label-restore-paragraph" for="restore-paragraph" class="setting-name">段落を復元</label><input id="restore-paragraph" type="checkbox" role="switch" class="switch" checked></div>
+    <h3>設定のリセット</h3>
+    <div class="settings-actions"><button id="reset-settings" type="button" class="danger-button">初期設定に戻す</button></div>
+    <details id="about-rights" class="info-details"><summary>このアプリについて</summary>
+      <p>裁判所ウェブサイト「裁判例検索」に掲載されているPDFの閲覧・読解を支援するビューアです。PDFのテキスト化、画面表示の調整、事件に関する情報の表示などの機能を備えています。</p>
+      <p>ソースコードは <a href="https://github.com/piccoripico/jp-courts-pdf-viewer/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT ライセンス</a> のもとで公開しています。詳細は <a href="https://github.com/piccoripico/jp-courts-pdf-viewer" target="_blank" rel="noopener noreferrer">GitHub</a> をご覧ください。</p>
+      <p>このアプリは、利用者のデータを収集・送信しません。</p>
+      <h4>出典</h4>
+      <table class="field-table about-table" aria-label="出典"><tbody>
+        <tr><th scope="row">元のPDF</th><td><a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener noreferrer">裁判所ウェブサイト</a><br>PDFをダウンロードし、端末内で処理しています。</td></tr>
+        <tr><th scope="row"><a href="https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12" target="_blank" rel="noopener noreferrer">判例の知識グラフ</a>（2026年12月版）</th><td>情報・システム研究機構 データサイエンス共同利用基盤施設 人工知能法学研究センター<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>（Wikipedia・DBpediaへのリンクについては、<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）<br>閲覧用の索引に加工しています。</td></tr>
+        <tr><th scope="row"><a href="https://github.com/piccoripico/hanrei-publications-toc-list/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">判例解説刊行物目次リスト</a>（v3.0.0）</th><td>piccoripico<br>原データ：<a href="https://www.ndl.go.jp/sitepolicy/terms" target="_blank" rel="noopener noreferrer">PDL 1.0</a> 準拠（国立国会図書館）／ 加工・補完部分：<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br>閲覧用の索引に加工しています。</td></tr>
+        <tr><th scope="row">PDF.js（6.5.438）</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a></td></tr>
+        <tr><th scope="row">BIZ UDフォント</th><td><a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener noreferrer">SIL Open Font License 1.1</a></td></tr>
+      </tbody></table>
+      <h4>利用上の注意</h4>
+      <p>情報の正確性については、必要に応じて元のPDFや出典をご確認ください。</p>
+    </details>
+    </div>
+</section>
+<section id="notice-panel" aria-label="通知" tabindex="0" hidden>
+  <div class="panel-content">
+    <h2 class="section-heading">変換時の警告</h2>
+    <table class="field-table" aria-label="変換時の警告"><tbody id="warning-list"></tbody></table>
+  </div>
+</section>
+</aside>
+<div id="panel-resizer" class="panel-resizer" role="separator" tabindex="0" aria-orientation="vertical" aria-label="サイドパネルの幅" aria-controls="side-panel" aria-valuemin="320" aria-valuemax="760" aria-valuenow="440" hidden></div>
+<div class="main-region">
+<main id="document-pane" tabindex="-1">
+  <section id="load-error" role="alert" hidden><h2>PDFを表示できませんでした</h2><p id="load-error-message"></p><details class="info-details"><summary>詳細情報</summary><pre id="load-error-detail"></pre></details></section>
+  <article id="text" class="document" aria-label="テキスト"></article>
+  <section id="pdf" hidden aria-label="元のPDF"><p id="pdf-a11y-note" class="visually-hidden">元のPDFの各ページを画像として表示しています。本文の読み上げや選択・コピーは「テキスト」表示をご利用ください。</p></section>
+</main>
+</div>
+</div>
+<div id="notifications" class="notifications"><section class="notification-stack" aria-label="処理状況の通知">
+  <p id="status" role="status">準備中…</p>
+  <div id="operation-status" role="status" hidden><span id="operation-message"></span><button id="operation-dismiss" class="icon-button" aria-label="通知を閉じる">×</button></div>
+</section></div>
+
+
+</body>
+</html>

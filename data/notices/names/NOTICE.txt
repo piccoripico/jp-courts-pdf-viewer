@@ -1,0 +1,42 @@
+Wikipedia・DBpedia リンク索引（extension/data/names/）
+
+[出典]
+名称: 判例の知識グラフ（2026年12月版）
+対象ファイル: caseinfo.ttl.gz, dbpedia.ttl.gz
+作成者: 情報・システム研究機構 データサイエンス共同利用基盤施設 人工知能法学研究センター
+        (Center of Juris-Informatics, Joint Support-Center for Data Science Research)
+配布先: https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12
+
+[リンク先・関連プロジェクト]
+日本語 Wikipedia: https://ja.wikipedia.org/
+日本語 DBpedia: https://ja.dbpedia.org/
+（各記事の履歴・著作者情報はリンク先の各記事ページを参照してください。）
+
+[ライセンス]
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+[加工内容]
+事件通称・関連記事および法令の名称とリンクを抽出し、閲覧用索引形式へ変換しています（記事本文・概要テキストは収録していません）。
+
+--------------------------------------------------------------------------------
+
+Wikipedia / DBpedia Link Index (extension/data/names/)
+
+[Source]
+Title: Case Law Knowledge Graph (December 2026 edition)
+Source files: caseinfo.ttl.gz, dbpedia.ttl.gz
+Creator: Center of Juris-Informatics, Joint Support-Center for Data Science Research, Research Organization of Information and Systems
+Distribution URL: https://github.com/JurisInformaticsCenter/KGraphNavi/releases/tag/caselaw-data-2026.12
+
+[Linked Targets and Related Projects]
+Japanese Wikipedia: https://ja.wikipedia.org/
+Japanese DBpedia: https://ja.dbpedia.org/
+(Please refer to each linked article page for article revision history and author attribution.)
+
+[License]
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+[Modifications]
+Extracted case nicknames, related articles, and statute titles and links, and converted them into a viewing index format (article body text and summary text are not included).

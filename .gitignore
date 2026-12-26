@@ -1,0 +1,60 @@
+# Build outputs & generated extension assets
+/dist/
+/.cpv-build-*/
+/extension/js/
+/extension/data/
+/extension/vendor/
+/extension/fonts/
+/extension/font-options.json
+
+# Raw inputs, private workspace & local notes
+/local/
+/docs/notes/
+/evidence/
+/private/
+
+# Archives & font binaries
+*.zip
+*.woff2
+*.ttf
+*.bundle
+
+# Node.js / TypeScript
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# Python
+/.venv/
+venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# OS & editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

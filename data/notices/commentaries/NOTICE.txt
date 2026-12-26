@@ -1,0 +1,43 @@
+判例解説刊行物目次索引（extension/data/commentaries/）
+
+[出典]
+名称: 判例解説刊行物目次リスト（v3.0.0）
+作成者: piccoripico
+配布先: https://github.com/piccoripico/hanrei-publications-toc-list/releases/tag/v3.0.0
+
+[原データ]
+名称: 国立国会図書館サーチ（NDLサーチ）
+URL: https://ndlsearch.ndl.go.jp/
+利用規約: 国立国会図書館ウェブサイト コンテンツ利用規約（PDL 1.0 準拠）
+          https://www.ndl.go.jp/sitepolicy/terms
+
+[ライセンス]
+原データ: 国立国会図書館ウェブサイト コンテンツ利用規約（PDL 1.0 準拠）
+加工・補完部分: Creative Commons Attribution 4.0 International (CC BY 4.0)
+                https://creativecommons.org/licenses/by/4.0/
+
+[加工内容]
+裁判例検索の裁判例IDと一致する行を抽出し、調査官解説の重複見出しおよび公正取引委員会審決等データベース関連項目を除いて閲覧用索引形式へ変換しています。
+
+--------------------------------------------------------------------------------
+
+Case Commentary Publication TOC Index (extension/data/commentaries/)
+
+[Source]
+Title: Case Commentary Publication TOC List (v3.0.0)
+Creator: piccoripico
+Distribution URL: https://github.com/piccoripico/hanrei-publications-toc-list/releases/tag/v3.0.0
+
+[Original Data]
+Title: National Diet Library Search (NDL Search)
+URL: https://ndlsearch.ndl.go.jp/
+Terms of Use: National Diet Library Website Terms of Use for Content (PDL 1.0 compliant)
+              https://www.ndl.go.jp/sitepolicy/terms
+
+[License]
+Original data: National Diet Library Website Terms of Use for Content (PDL 1.0 compliant)
+Processed and supplemented portions: Creative Commons Attribution 4.0 International (CC BY 4.0)
+                                     https://creativecommons.org/licenses/by/4.0/
+
+[Modifications]
+Extracted rows matching case IDs in the Courts in Japan Case Search, excluded duplicate headings for Supreme Court Research Official Commentaries (調査官解説) and items related to the JFTC Decisions Database, and converted them into a viewing index format.

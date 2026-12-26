@@ -1,0 +1,158 @@
+{
+  "source": "Google Fonts (user-provided archive)",
+  "archive": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho.zip",
+  "bytes": 28703896,
+  "sha256": "f4f10c9cf01ea657811128db6eebc8c68ebef6f539802f9cc21c638158edefe1",
+  "files": [
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDGothic/BIZUDGothic-Bold.ttf",
+      "file": "BIZUDGothic-Bold.woff2",
+      "bytes": 4457640,
+      "sha256": "4fb1b604bf6fc9fd631d60f9946b1ada1630faaf72ca9ceb2ea45b0c415293d1",
+      "family": "BIZ UDGothic",
+      "weight": 700,
+      "woff2": {
+        "bytes": 2208460,
+        "sha256": "195f0eb9dbf93e4fb4d27f7badbd13b93f44b713b489caa819cf052b87062af3"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDGothic/BIZUDGothic-Regular.ttf",
+      "file": "BIZUDGothic-Regular.woff2",
+      "bytes": 4486740,
+      "sha256": "e267830408f04daf92858d89477f2df8539c05ee4fe597d13ffdcaa7565b519e",
+      "family": "BIZ UDGothic",
+      "weight": 400,
+      "woff2": {
+        "bytes": 2165944,
+        "sha256": "32c4e8360182853a80907a2816d5c9eab500d1ad5053f50aa1fa99a05eb5e0b3"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDGothic/OFL.txt",
+      "file": "BIZ_UDGothic-OFL.txt",
+      "bytes": 4501,
+      "sha256": "dc04a75774a54dc74c37691f7463cf2d2b41b33090141129da01266e6f2f85f0"
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDMincho/BIZUDMincho-Bold.ttf",
+      "file": "BIZUDMincho-Bold.woff2",
+      "bytes": 6789924,
+      "sha256": "78111af45d7f8003dee867b5f11a0f3efb83dd52281a0aa55bc84a0e17a15eb3",
+      "family": "BIZ UDMincho",
+      "weight": 700,
+      "woff2": {
+        "bytes": 3624504,
+        "sha256": "7d64344df3bfb9094d16af1379b22aa450d5f338107c42a72875a431b449d3fe"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDMincho/BIZUDMincho-Regular.ttf",
+      "file": "BIZUDMincho-Regular.woff2",
+      "bytes": 5891380,
+      "sha256": "21717378e2af006ddf1cc899fe36c7158179b52947e4be71e3e9695eaf5f16db",
+      "family": "BIZ UDMincho",
+      "weight": 400,
+      "woff2": {
+        "bytes": 2853396,
+        "sha256": "744197bcba79c49b450ce8dda58cd1b11a601e7bef6f691dd62bb11e97e5356b"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDMincho/OFL.txt",
+      "file": "BIZ_UDMincho-OFL.txt",
+      "bytes": 4501,
+      "sha256": "ad0408492776242c76fe184e903598ac29be5037fdcefd101d75744cca2a52d5"
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPGothic/BIZUDPGothic-Bold.ttf",
+      "file": "BIZUDPGothic-Bold.woff2",
+      "bytes": 4485780,
+      "sha256": "1a995936e0f9de8a7c142c97cdb679e7087e89c13e663f946cd047f4283cedf8",
+      "family": "BIZ UDPGothic",
+      "weight": 700,
+      "woff2": {
+        "bytes": 2200580,
+        "sha256": "f2071998582c920e2330503f71cdcb3852e55a6166f5573388618d5ef20f7671"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPGothic/BIZUDPGothic-Regular.ttf",
+      "file": "BIZUDPGothic-Regular.woff2",
+      "bytes": 4515260,
+      "sha256": "22f41ce68f1ce62477ca4ec1e2c0c400cc545ddff31d713e8edf87808614aeb2",
+      "family": "BIZ UDPGothic",
+      "weight": 400,
+      "woff2": {
+        "bytes": 2159200,
+        "sha256": "f625e8834693fd97dcbb54e091ee7a99e7dd5b716b9a7cf5fce3cbe9be83e4f7"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPGothic/OFL.txt",
+      "file": "BIZ_UDPGothic-OFL.txt",
+      "bytes": 4501,
+      "sha256": "dc04a75774a54dc74c37691f7463cf2d2b41b33090141129da01266e6f2f85f0"
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPMincho/BIZUDPMincho-Bold.ttf",
+      "file": "BIZUDPMincho-Bold.woff2",
+      "bytes": 6835504,
+      "sha256": "8d6df1087bf1393cedc89c11b0414a618d655ae8995a961abf135c08f69fe00c",
+      "family": "BIZ UDPMincho",
+      "weight": 700,
+      "woff2": {
+        "bytes": 3624936,
+        "sha256": "28c234d37c4b36fc8494f7e03b016e5507effedfaf8b15f6e5c80f095f60e0c1"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPMincho/BIZUDPMincho-Regular.ttf",
+      "file": "BIZUDPMincho-Regular.woff2",
+      "bytes": 5938536,
+      "sha256": "06903c18c2510b45f3fb9be7a022a5e5250b24da6d2fb7fea69e414f61d58bb3",
+      "family": "BIZ UDPMincho",
+      "weight": 400,
+      "woff2": {
+        "bytes": 2849576,
+        "sha256": "c7662e397b10ceb91818271b3ebaa10fbbc56b2dcbc81408fc84953f4754d503"
+      }
+    },
+    {
+      "member": "BIZ_UDGothic,BIZ_UDMincho,BIZ_UDPGothic,BIZ_UDPMincho/BIZ_UDPMincho/OFL.txt",
+      "file": "BIZ_UDPMincho-OFL.txt",
+      "bytes": 4501,
+      "sha256": "ad0408492776242c76fe184e903598ac29be5037fdcefd101d75744cca2a52d5"
+    }
+  ],
+  "families": [
+    {
+      "id": "biz-ud",
+      "label": "BIZ UD Gothic",
+      "family": "BIZ UDGothic",
+      "kind": "sans",
+      "license": "BIZ_UDGothic-OFL.txt"
+    },
+    {
+      "id": "biz-udp",
+      "label": "BIZ UDP Gothic",
+      "family": "BIZ UDPGothic",
+      "kind": "sans",
+      "license": "BIZ_UDPGothic-OFL.txt"
+    },
+    {
+      "id": "biz-ud-mincho",
+      "label": "BIZ UD Mincho",
+      "family": "BIZ UDMincho",
+      "kind": "serif",
+      "license": "BIZ_UDMincho-OFL.txt"
+    },
+    {
+      "id": "biz-mincho",
+      "label": "BIZ UDP Mincho",
+      "family": "BIZ UDPMincho",
+      "kind": "serif",
+      "license": "BIZ_UDPMincho-OFL.txt"
+    }
+  ]
+}
