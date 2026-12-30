@@ -4,13 +4,14 @@
 
 A viewer that supports browsing and reading PDFs published on the [Courts in Japan "Case Search"](https://www.courts.go.jp/hanrei/search1/index.html) website. It provides PDF text conversion, display adjustments, and case-related information display.
 
-<!-- Replace with side-by-side official store banner image links after publication, e.g.:
 <p>
-  <a href="CHROME_WEB_STORE_URL"><img src="docs/store/badge-chrome.png" alt="Available in the Chrome Web Store (Chrome / Edge)" height="48"></a>
-  <a href="FIREFOX_AMO_URL"><img src="docs/store/badge-firefox.png" alt="Get the Add-on for Firefox" height="48"></a>
+  <a href="https://chromewebstore.google.com/detail/mkimbchadebfmodilldoinchhipljnai"><img src="docs/store/badge-chrome.png" alt="Available in the Chrome Web Store (Chrome / Edge)" height="58"></a>
+  <!-- Add side-by-side after Firefox publication:
+  <a href="FIREFOX_AMO_URL"><img src="docs/store/badge-firefox.png" alt="Get the Add-on for Firefox" height="58"></a>
+  -->
 </p>
--->
-**Chrome / Edge**: Chrome Web Store (Pending review) | **Firefox**: Firefox Add-ons (Pending review)
+
+Microsoft Edge users can also install from the Chrome Web Store. Firefox Add-ons is currently under review.
 
 Click a "全文" (full text), "要旨" (summary), or "添付文書" (attachment) link on the Case Search website to open it in this viewer.
 
