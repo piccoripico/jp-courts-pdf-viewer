@@ -4,14 +4,10 @@
 
 [裁判所ウェブサイト「裁判例検索」](https://www.courts.go.jp/hanrei/search1/index.html)に掲載されているPDFの閲覧・読解を支援するビューアです。PDFのテキスト化、画面表示の調整、事件に関する情報の表示などの機能を備えています。
 
-<p>
-  <a href="https://chromewebstore.google.com/detail/mkimbchadebfmodilldoinchhipljnai"><img src="docs/store/badge-chrome.png" alt="Chrome ウェブストアで入手（Chrome / Edge）" height="58"></a>
-  <!-- Firefox 公開後に横並びで追加:
-  <a href="FIREFOX_AMO_URL"><img src="docs/store/badge-firefox.png" alt="Firefox Add-ons で入手" height="58"></a>
-  -->
-</p>
-
-※ Microsoft Edge でも Chrome ウェブストアからインストールできます。Firefox Add-ons は申請中です。
+| ブラウザ | ストア |
+| --- | --- |
+| Google Chrome<br>Microsoft Edge | <a href="https://chromewebstore.google.com/detail/mkimbchadebfmodilldoinchhipljnai"><img src="docs/store/badge-chrome.png" alt="Chrome ウェブストアで入手（Google Chrome / Microsoft Edge）" height="58"></a> |
+| Firefox | Firefox Add-ons（申請中） |
 
 「裁判例検索」の「全文」（または「要旨」「添付文書」）リンクをクリックすると本ビューアで開きます。
 

@@ -63,7 +63,8 @@ describe('Source-order image projection', () => {
    assert.doesNotMatch(viewer,/pageImagesView|displayItems/);
    assert.doesNotMatch(html,/id="page-images"/);
    assert.match(viewer,/renderSupported\(items,/);
-   assert.match(viewer,/textView\.innerHTML\s*=\s*html\(items\)/);
+   assert.match(viewer,/textView\.replaceChildren\(renderSupported\(items,/);
+   assert.doesNotMatch(viewer,/\.innerHTML\s*\+?=/);
    assert.match(viewer,/buildNavigation\(items,\s*pages,\s*evidence\)/);
   });
 });

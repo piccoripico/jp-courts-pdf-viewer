@@ -17,7 +17,7 @@ describe('Version authority and non-overwriting release directory', () => {
   const read = n => readFileSync(new URL('../../../' + n, import.meta.url), 'utf8');
 
   test('extension/manifest.json is the sole version authority and BUILD_ID is retired', () => {
-    assert.equal(JSON.parse(read('extension/manifest.json')).version, '0.1.0');
+    assert.equal(JSON.parse(read('extension/manifest.json')).version, '0.1.1');
     assert.equal(existsSync(new URL('../../../BUILD_ID', import.meta.url)), false, 'BUILD_ID must be removed');
     const pkg = JSON.parse(read('package.json'));
     assert.ok(!Object.hasOwn(pkg, 'version') && !Object.hasOwn(pkg, 'build_id'));
@@ -76,11 +76,33 @@ assert ff['background'] == {'scripts': ['js/background.js'], 'type': 'module'}
 assert ff['browser_specific_settings'] == {
     'gecko': {
         'id': 'jp-courts-pdf-viewer@piccoripico.github.io',
-        'strict_min_version': '140.0',
+        'strict_min_version': '142.0',
         'data_collection_permissions': {'required': ['none']},
     }
 }
 `], {cwd: root, stdio: 'pipe'});
+  });
+
+  test('src and compiled extension/js contain no innerHTML assignments or non-literal dynamic import()', () => {
+    const { readdirSync, statSync } = _m2;
+    const walk = (dir, ext) => {
+      const out = [];
+      for (const name of readdirSync(dir)) {
+        const full = _m6.join(dir, name);
+        if (statSync(full).isDirectory()) out.push(...walk(full, ext));
+        else if (name.endsWith(ext)) out.push(full);
+      }
+      return out;
+    };
+    const innerHtmlRe = /\.innerHTML\s*\+?=/;
+    const dynamicImportRe = /\bimport\s*\(\s*(?!'[^']*'\s*\)|"[^"]*"\s*\))/;
+    const targets = [...walk(_m6.join(root, 'src'), '.ts'), ...walk(_m6.join(root, 'extension/js'), '.js')];
+    assert.ok(targets.length > 0);
+    for (const file of targets) {
+      const code = readFileSync(file, 'utf8');
+      assert.doesNotMatch(code, innerHtmlRe, file);
+      assert.doesNotMatch(code, dynamicImportRe, file);
+    }
   });
 });
 

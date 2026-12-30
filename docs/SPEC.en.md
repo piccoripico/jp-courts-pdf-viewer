@@ -92,7 +92,7 @@ Runs natively on Windows PowerShell, Linux, and macOS (requirements: Node.js 22+
 1. **Stage A (data)**: Run `npm run build:data` (`python scripts/build_data.py`) to build and verify `extension/data/`.
 2. **Stage B (extension)**: On a clean Git working tree, run `npm run build` (`python scripts/build.py`). In a temporary staging directory, it extracts PDF.js (verified against `data/vendor.sha256`), runs `npm test` and index checks, losslessly converts BIZ UD fonts to WOFF2 (verified against `data/font-assets.json`), and deterministically builds and verifies both Chromium and Firefox submission ZIPs.
 
-- **Firefox manifest derivation (`scripts/assets/firefox_manifest.py`)**: Removes `minimum_chrome_version`, converts `background` to `{ "scripts": ["js/background.js"], "type": "module" }`, and adds `browser_specific_settings.gecko` (`id: "jp-courts-pdf-viewer@piccoripico.github.io"`, `strict_min_version: "140.0"`, `data_collection_permissions: { "required": ["none"] }`).
+- **Firefox manifest derivation (`scripts/assets/firefox_manifest.py`)**: Removes `minimum_chrome_version`, converts `background` to `{ "scripts": ["js/background.js"], "type": "module" }`, and adds `browser_specific_settings.gecko` (`id: "jp-courts-pdf-viewer@piccoripico.github.io"`, `strict_min_version: "142.0"`, `data_collection_permissions: { "required": ["none"] }`).
 - **ZIP determinism**: Entries are sorted lexicographically by relative POSIX path with fixed timestamp `(1980, 1, 1, 0, 0, 0)`, `create_system = 3`, permissions `0o100644`, and `ZIP_DEFLATED` (level 6). Tracked source (`src/`, `scripts/`, `tests/`, `docs/`, `local/`, `data/corrections/`) is never included in distribution ZIPs.
 
 ### 3.3 Verification Suite

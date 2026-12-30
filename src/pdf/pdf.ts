@@ -105,7 +105,8 @@ function railRaster(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, sc
 async function loadPdfJs(): Promise<PdfModule> {
   let pdfjs: PdfModule;
   try {
-    pdfjs = (await import(vendor('pdf.mjs'))) as PdfModule;
+    // @ts-expect-error Resolves to extension/vendor/pdf.mjs at runtime from extension/js/pdf/pdf.js.
+    pdfjs = (await import('../../vendor/pdf.mjs')) as PdfModule;
   } catch (error) {
     let missing = false;
     try {

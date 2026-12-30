@@ -31,7 +31,7 @@ function inline(parts: Part[], md: boolean): string {
   if (underlined) result += '</u>';
   return result;
 }
-const imageCaption = (item: ImageItem): string => `PDF ${item.page}ページ（画像あり）`;
+export const imageCaption = (item: ImageItem): string => `PDF ${item.page}ページ（画像あり）`;
 export function imageMarkup(item: ImageItem): string {
   if (item.cropped) {
     return `<figure class="cropped-image" data-page="${item.page}"><img src="${escapeHtml(item.image.dataUrl)}" width="${item.image.width}" height="${item.image.height}" alt="［画像］" style="display:block;max-width:100%;height:auto;margin:auto"></figure>`;
@@ -39,7 +39,7 @@ export function imageMarkup(item: ImageItem): string {
   const label = escapeHtml(imageCaption(item));
   return `<figure class="page-image" data-page="${item.page}"><img src="${escapeHtml(item.image.dataUrl)}" width="${item.image.width}" height="${item.image.height}" alt="${label}" style="display:block;max-width:100%;height:auto;margin:auto"></figure>`;
 }
-const tableCaption = (item: TableItem) =>
+export const tableCaption = (item: TableItem) =>
   `PDF ${item.page} ページ${item.reference ? '（参考表）' : ''}` +
   (item.series ? `（連続ページの表 ${item.series[0]}〜${item.series[1]} ページ）` : '');
 export function tableMarkup(item: TableItem): string {

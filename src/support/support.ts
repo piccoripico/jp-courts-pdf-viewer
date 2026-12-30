@@ -1,12 +1,5 @@
-import {
-  pdfUrl,
-  defaultRestoration,
-  imageMarkup,
-  tableMarkup,
-  type Part,
-  type Restoration,
-  type DocumentItem,
-} from '../layout/core.js';
+import { pdfUrl, defaultRestoration, type Part, type Restoration, type DocumentItem } from '../layout/core.js';
+import { imageCaption, tableCaption } from '../export/serialize.js';
 import { isAnchor, type Anchor } from './navigation.js';
 import { statuteLabel, statuteSuffix, historicalQualifier, versionQualifier } from './statute.js';
 export interface Entry {
@@ -1084,6 +1077,45 @@ export function candidatesFor(record: CaseRecord): Candidate[] {
     }
   return result;
 }
+function renderImageBlock(block: Extract<DocumentItem, { kind: 'image' }>): HTMLElement {
+  const figure = document.createElement('figure');
+  figure.className = block.cropped ? 'cropped-image' : 'page-image';
+  figure.setAttribute('data-page', String(block.page));
+  const img = document.createElement('img');
+  img.src = block.image.dataUrl;
+  img.width = block.image.width;
+  img.height = block.image.height;
+  img.alt = block.cropped ? '［画像］' : imageCaption(block);
+  figure.append(img);
+  return figure;
+}
+function renderTableBlock(
+  block: Extract<DocumentItem, { kind: 'table' }>,
+  renderParts: (element: HTMLElement, parts: Part[]) => void,
+): HTMLElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'physical-table-scroll body-table';
+  wrap.setAttribute('data-page', String(block.page));
+  const table = document.createElement('table');
+  table.setAttribute('aria-label', tableCaption(block));
+  const tbody = document.createElement('tbody');
+  for (const [r, row] of block.rows.entries()) {
+    const tr = document.createElement('tr');
+    for (const [c, cell] of row.entries()) {
+      if (!cell) continue;
+      const td = document.createElement('td');
+      td.setAttribute('data-cell', `${r}:${c}`);
+      td.setAttribute('rowspan', String(cell.rowspan));
+      td.setAttribute('colspan', String(cell.colspan));
+      renderParts(td, cell.parts);
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  wrap.append(table);
+  return wrap;
+}
 /** Presentation only: preserve original UTF-16 text and underline ranges, even across part boundaries. */
 export function renderSupported(
   items: DocumentItem[],
@@ -1092,11 +1124,11 @@ export function renderSupported(
   styles: Record<ReferenceKind, ReferenceStyle> = defaults.referenceStyles,
 ): DocumentFragment {
   const fragment = document.createDocumentFragment(),
-    matchReferences = referenceMatcher(candidates);
+    matchReferences = candidates.length ? referenceMatcher(candidates) : null;
   const renderParts = (element: HTMLElement, parts: Part[]) => {
     const renderTextParts = (textParts: Part[]) => {
       const text = textParts.map((p) => p.text).join(''),
-        matches = matchReferences(text).filter((m) => !m.kind || styles[m.kind] !== 'off');
+        matches = matchReferences ? matchReferences(text).filter((m) => !m.kind || styles[m.kind] !== 'off') : [];
       // Build one segment per reference (or ordinary text); within each segment preserve underlining exactly.
       const segments: { start: number; end: number; key?: string; kind?: ReferenceKind }[] = [];
       let pos = 0;
@@ -1197,22 +1229,11 @@ export function renderSupported(
   };
   for (const block of items) {
     if (block.kind === 'image') {
-      const template = document.createElement('template');
-      template.innerHTML = imageMarkup(block);
-      fragment.append(template.content);
+      fragment.append(renderImageBlock(block));
       continue;
     }
     if (block.kind === 'table') {
-      const template = document.createElement('template');
-      template.innerHTML = tableMarkup(block);
-      for (const [r, row] of block.rows.entries())
-        for (const [c, cell] of row.entries())
-          if (cell) {
-            const element = template.content.querySelector<HTMLElement>(`[data-cell="${r}:${c}"]`)!;
-            element.replaceChildren();
-            renderParts(element, cell.parts);
-          }
-      fragment.append(template.content);
+      fragment.append(renderTableBlock(block, renderParts));
       continue;
     }
     const element = document.createElement(block.kind === 'heading' ? 'h2' : 'p');

@@ -464,3 +464,73 @@ describe('Reset settings control and confirmation contract', () => {
     assert.deepEqual(settingsFrom({}), defaults);
   });
 });
+
+describe('DOM-only rendering parity without innerHTML', () => {
+  const test = _m1.default;
+  const assert = _m2.default;
+  const { renderSupported } = _m0;
+  test('renderSupported builds headings, paragraphs, images, and tables via DOM API', () => {
+    class FakeNode { constructor() { this.childNodes = []; } get lastChild() { return this.childNodes.at(-1) ?? null; } append(...nodes) { for (const n of nodes) { if (n?.isFragment) this.childNodes.push(...n.childNodes); else this.childNodes.push(n); } } }
+    class FakeText extends FakeNode { constructor(text) { super(); this.nodeType = 3; this.text = text; } }
+    class FakeElement extends FakeNode {
+      constructor(tag) { super(); this.nodeType = 1; this.tagName = tag.toUpperCase(); this.className = ''; this.dataset = {}; this.attrs = {}; }
+      setAttribute(k, v) { this.attrs[k] = String(v); }
+      getAttribute(k) { return this.attrs[k] ?? null; }
+      addEventListener() {}
+      set textContent(v) { this.childNodes = [new FakeText(String(v))]; }
+      get textContent() { return this.childNodes.map((c) => (c.nodeType === 3 ? c.text : c.textContent)).join(''); }
+      set innerHTML(_) { throw new Error('innerHTML assignment is forbidden'); }
+    }
+    const prevDoc = globalThis.document;
+    const prevEl = globalThis.HTMLElement;
+    globalThis.HTMLElement = FakeElement;
+    globalThis.document = {
+      createDocumentFragment: () => Object.assign(new FakeNode(), { isFragment: true }),
+      createElement: (tag) => new FakeElement(tag),
+      createTextNode: (t) => new FakeText(t),
+    };
+    try {
+      const items = [
+        { kind: 'heading', parts: [{ text: '主文', underline: false, page: 1, line: 1, origin: 'extracted', item: 0, start: 0, end: 2 }] },
+        { kind: 'paragraph', centered: true, parts: [{ text: '甲', underline: true, script: 'sup', page: 1, line: 2, origin: 'extracted', item: 0, start: 0, end: 1 }] },
+        { kind: 'image', page: 2, cropped: true, image: { width: 100, height: 50, dataUrl: 'data:image/png;base64,AA==' } },
+        { kind: 'image', page: 3, cropped: false, image: { width: 200, height: 100, dataUrl: 'data:image/png;base64,BB==' } },
+        {
+          kind: 'table', page: 4, reference: true, series: [4, 5],
+          rows: [[{ rowspan: 2, colspan: 1, parts: [{ text: 'セル', underline: false, page: 4, line: 1, origin: 'extracted', item: 0, start: 0, end: 2 }] }, null]],
+        },
+      ];
+      const frag = renderSupported(items, [], () => {});
+      assert.equal(frag.childNodes.length, 5);
+      assert.equal(frag.childNodes[0].tagName, 'H2');
+      assert.equal(frag.childNodes[0].textContent, '主文');
+      assert.equal(frag.childNodes[1].tagName, 'P');
+      assert.equal(frag.childNodes[1].className, 'centered');
+      assert.equal(frag.childNodes[1].childNodes[0].tagName, 'U');
+      assert.equal(frag.childNodes[1].childNodes[0].childNodes[0].tagName, 'SUP');
+      const cropped = frag.childNodes[2];
+      assert.equal(cropped.className, 'cropped-image');
+      assert.equal(cropped.getAttribute('data-page'), '2');
+      assert.equal(cropped.childNodes[0].alt, '［画像］');
+      const full = frag.childNodes[3];
+      assert.equal(full.className, 'page-image');
+      assert.equal(full.getAttribute('data-page'), '3');
+      assert.equal(full.childNodes[0].alt, 'PDF 3ページ（画像あり）');
+      const wrap = frag.childNodes[4];
+      assert.equal(wrap.className, 'physical-table-scroll body-table');
+      assert.equal(wrap.getAttribute('data-page'), '4');
+      const table = wrap.childNodes[0];
+      assert.equal(table.getAttribute('aria-label'), 'PDF 4 ページ（参考表）（連続ページの表 4〜5 ページ）');
+      const tr = table.childNodes[0].childNodes[0];
+      assert.equal(tr.childNodes.length, 1);
+      const td = tr.childNodes[0];
+      assert.equal(td.getAttribute('data-cell'), '0:0');
+      assert.equal(td.getAttribute('rowspan'), '2');
+      assert.equal(td.getAttribute('colspan'), '1');
+      assert.equal(td.textContent, 'セル');
+    } finally {
+      globalThis.document = prevDoc;
+      globalThis.HTMLElement = prevEl;
+    }
+  });
+});

@@ -573,11 +573,8 @@ function renderBody() {
       (d) => d.dataset.page,
     ),
   );
-  if (record && settings.inlineSupport) {
-    textView.replaceChildren(renderSupported(items, candidatesFor(record), openSupport, settings.referenceStyles));
-  } else {
-    textView.innerHTML = html(items);
-  }
+  const candidates = record && settings.inlineSupport ? candidatesFor(record) : [];
+  textView.replaceChildren(renderSupported(items, candidates, openSupport, settings.referenceStyles));
   bodyNodes = Array.from(textView.children) as HTMLElement[];
   if (extracted) renderPhysicalTables(extracted.pages, openedTables);
   paintHit();

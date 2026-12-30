@@ -92,7 +92,7 @@ Windows PowerShell / Linux / macOS でネイティブ実行できます（要件
 1. **Stage A（データ生成）**: `npm run build:data`（`python scripts/build_data.py`）で `extension/data/` を生成・検証します。
 2. **Stage B（拡張機能ビルド）**: クリーンな Git 作業ツリーで `npm run build`（`python scripts/build.py`）を実行します。一時ステージング領域で PDF.js 展開（`data/vendor.sha256` 照合）、`npm test`、索引検証、BIZ UD フォントの WOFF2 可逆変換（`data/font-assets.json` 照合）を行い、Chromium / Firefox 両提出用 ZIP を決定論的に生成・検証します。
 
-- **Firefox マニフェスト導出（`scripts/assets/firefox_manifest.py`）**: `extension/manifest.json` から `minimum_chrome_version` を除去し、`background` を `{ "scripts": ["js/background.js"], "type": "module" }` に変換し、`browser_specific_settings.gecko`（`id: "jp-courts-pdf-viewer@piccoripico.github.io"`, `strict_min_version: "140.0"`, `data_collection_permissions: { "required": ["none"] }`）を付与します。
+- **Firefox マニフェスト導出（`scripts/assets/firefox_manifest.py`）**: `extension/manifest.json` から `minimum_chrome_version` を除去し、`background` を `{ "scripts": ["js/background.js"], "type": "module" }` に変換し、`browser_specific_settings.gecko`（`id: "jp-courts-pdf-viewer@piccoripico.github.io"`, `strict_min_version: "142.0"`, `data_collection_permissions: { "required": ["none"] }`）を付与します。
 - **ZIP 決定論性**: エントリを相対 POSIX パス辞書順に整列し、固定タイムスタンプ `(1980, 1, 1, 0, 0, 0)`、`create_system = 3`、`0o100644`、`ZIP_DEFLATED`（level 6）で格納します。追跡ソース（`src/`, `scripts/`, `tests/`, `docs/`, `local/`, `data/corrections/`）は配布 ZIP に含めません。
 
 ### 3.3 検証体系
